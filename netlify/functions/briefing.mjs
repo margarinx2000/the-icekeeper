@@ -7,7 +7,7 @@
  *
  * Environment on Netlify: AI Gateway auto-injects OPENAI_BASE_URL and
  * OPENAI_API_KEY into functions after the site's first production deploy
- * (verified against Netlify docs 10 Dec 2026; NETLIFY_AI_GATEWAY_BASE_URL /
+ * (modern Functions API required, legacy exports.handler never receives injection; NETLIFY_AI_GATEWAY_BASE_URL /
  * NETLIFY_AI_GATEWAY_KEY are also always injected). Do not set these vars
  * manually or injection is disabled. AI_GATEWAY_MODEL optional override.
  */
@@ -87,14 +87,14 @@ async function askGateway(month) {
   }
 }
 
-exports.handler = async function (event) {
+export default async (req, context) => {
   const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
-  let month = parseInt((event.queryStringParameters || {}).month, 10);
+  let month = parseInt(new URL(req.url).searchParams.get("month"), 10);
   if (!month || month < 1 || month > 12) month = 1;
 
   const aiText = await askGateway(month);
   if (aiText) {
-    return { statusCode: 200, headers, body: JSON.stringify({ month: month, text: aiText, source: "ai-gateway", gateway: diag }) };
+    return new Response(JSON.stringify({ month: month, text: aiText, source: "ai-gateway", gateway: diag }), { status: 200, headers });
   }
-  return { statusCode: 200, headers, body: JSON.stringify({ month: month, text: LOGBOOK[month], source: "logbook (offline)", gateway: diag }) };
+  return new Response(JSON.stringify({ month: month, text: LOGBOOK[month], source: "logbook (offline)", gateway: diag }), { status: 200, headers });
 };
