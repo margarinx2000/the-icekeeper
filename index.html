@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>The Icekeeper | A Year Under the Ice, 2026</title>
+<meta name="description" content="You are the tiny keeper who lives under a frozen lake. Seal the cracks, tune the ice, and keep it singing through every month of 2026. A Netlify Unwrapped Week 2 game (Year in Review, powered by Netlify AI Gateway).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>THE ICEKEEPER</h1>
+    <p class="tagline">One keeper. One frozen lake. Twelve months of 2026, seen from underneath the ice.</p>
+  </header>
+
+  <div id="hud">
+    <div class="hud-cell"><label>Month</label><span id="hud-month">—</span></div>
+    <div class="hud-cell grow"><label>Ice integrity</label>
+      <div id="integrity-bar"><div id="integrity-fill"></div></div>
+    </div>
+    <div class="hud-cell"><label>Time</label><span id="hud-time">0:00</span></div>
+    <div class="hud-cell"><label>Score</label><span id="hud-score">0</span></div>
+    <div class="hud-cell"><label>Song</label><span id="hud-song">♪ – – – – – – – –</span></div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="overlay">
+      <div id="overlay-card">
+        <h2 id="ov-title">The Icekeeper</h2>
+        <p id="ov-briefing" class="briefing">Loading the keeper's log…</p>
+        <p id="ov-body">
+          You are the tiny keeper who lives <strong>under</strong> the frozen lake.
+          Every night you swim the underside of the ice, sealing cracks and tuning
+          the ice so it stays strong — and sings — for the skaters above.
+        </p>
+        <div id="ov-controls">
+          <p><strong>Move:</strong> Arrow keys / WASD, or the on-screen pad</p>
+          <p><strong>Seal &amp; tune a crack:</strong> swim up to it, then hold <strong>Space</strong> (or the SEAL button)</p>
+          <p>Do not let a crack grow to full size, and beware skaters crossing over open cracks.</p>
+        </div>
+        <button id="ov-button">Start January</button>
+        <p id="ov-note" class="note"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch-controls" aria-hidden="true">
+    <div class="pad">
+      <button class="tbtn" data-dir="up">▲</button>
+      <div class="pad-row">
+        <button class="tbtn" data-dir="left">◀</button>
+        <button class="tbtn" data-dir="down">▼</button>
+        <button class="tbtn" data-dir="right">▶</button>
+      </div>
+    </div>
+    <button id="seal-btn" class="tbtn seal">SEAL</button>
+  </div>
+
+  <footer>
+    <p>Built for Netlify Unwrapped Week 2 — theme: <em>Year in Review</em>. Month briefings are written by
+    Netlify AI Gateway (with an offline fallback in the keeper's own logbook). High scores will live in Netlify Database.</p>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

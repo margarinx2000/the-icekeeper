@@ -1,0 +1,11 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# AI Gateway: on credit-based plans Netlify auto-injects OPENAI_BASE_URL /
+# OPENAI_API_KEY (and NETLIFY_AI_GATEWAY_URL / NETLIFY_AI_GATEWAY_KEY) into
+# functions after the first production deploy, unless team AI features are
+# disabled or own provider keys are set. Never set those vars by hand.
